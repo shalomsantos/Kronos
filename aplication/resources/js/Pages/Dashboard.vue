@@ -79,99 +79,98 @@
                                                     </p>
                                                 </div>
                                             </v-col>
-                                            <v-col>
-                                                <Avatar :avatar="item"/>
+                                            <v-col><Avatar :avatar="item"/></v-col>
+                                            <v-col cols="12" class="pt-3">
+                                                <v-row no-gutters>
+                                                    <v-col cols="12" sm="12" md="12" lg="6" class="d-flex ga-3">
+                                                        <v-btn
+                                                            icon="mdi-pencil"
+                                                            color="primary"
+                                                            text="teste"
+                                                            density="comfortable"
+                                                            variant="tonal"
+                                                            rounded
+                                                        ></v-btn>
+                                                        <v-btn
+                                                            icon="mdi-currency-usd"
+                                                            color="success"
+                                                            text="teste"
+                                                            density="comfortable"
+                                                            variant="tonal"
+                                                            rounded
+                                                            @click="() => router.get(route('bzero.show', item.id))"
+                                                        ></v-btn>
+                                                        <v-btn
+                                                            icon="mdi-folder"
+                                                            color="warning"
+                                                            text="teste"
+                                                            density="comfortable"
+                                                            variant="tonal"
+                                                            rounded
+                                                        ></v-btn>
+                                                        <v-btn
+                                                            icon="mdi-information"
+                                                            color="info"
+                                                            text="teste"
+                                                            density="comfortable"
+                                                            variant="tonal"
+                                                            rounded
+                                                        ></v-btn>
+                                                        <v-btn
+                                                            icon="mdi-delete"
+                                                            color="red"
+                                                            text="teste"
+                                                            density="comfortable"
+                                                            variant="tonal"
+                                                            @click.prevent="
+                                                                ((idDelete = item.id),
+                                                                (dialogConfirmation = true))
+                                                            "
+                                                            rounded
+                                                        ></v-btn>
+                                                    </v-col>
+                                                    <v-col cols="12" sm="12" md="12" lg="6" class="d-flex ga-3 justify-end">
+                                                        <v-btn
+                                                            icon="mdi-arrow-left"
+                                                            color="warning"
+                                                            text="teste"
+                                                            variant="tonal"
+                                                            density="comfortable"
+                                                        ></v-btn>
+                                                        <v-btn
+                                                            icon="mdi-arrow-right"
+                                                            color="warning"
+                                                            text="teste"
+                                                            variant="tonal"
+                                                            density="comfortable"
+                                                        ></v-btn>
+                                                    </v-col>
+                                                    <v-sheet
+                                                        class="d-flex flex-wrap ga-2 bg-transparent pt-3"
+                                                    >
+                                                        <v-chip
+                                                            v-if="
+                                                                item.plataformas
+                                                                    ?.length > 0
+                                                            "
+                                                            v-for="plataforma in item.plataformas"
+                                                            size="x-small"
+                                                            color="green"
+                                                            variant="flat"
+                                                            :key="plataforma.id"
+                                                        >
+                                                            {{ plataforma.nome }}
+                                                        </v-chip>
+                                                        <v-chip
+                                                            v-else
+                                                            size="x-small"
+                                                            color="green"
+                                                            style="width: 10rem"
+                                                        >
+                                                        </v-chip>
+                                                    </v-sheet>
+                                                </v-row>
                                             </v-col>
-                                            <v-col cols="6" class="d-flex ga-3">
-                                                <v-btn
-                                                    icon="mdi-pencil"
-                                                    color="primary"
-                                                    text="teste"
-                                                    density="comfortable"
-                                                    variant="tonal"
-                                                    rounded
-                                                ></v-btn>
-                                                <v-btn
-                                                    icon="mdi-currency-usd"
-                                                    color="success"
-                                                    text="teste"
-                                                    density="comfortable"
-                                                    variant="tonal"
-                                                    rounded
-                                                    @click="() => router.get(route('bzero.show', item.id))"
-                                                ></v-btn>
-                                                <v-btn
-                                                    icon="mdi-folder"
-                                                    color="warning"
-                                                    text="teste"
-                                                    density="comfortable"
-                                                    variant="tonal"
-                                                    rounded
-                                                ></v-btn>
-                                                <v-btn
-                                                    icon="mdi-information"
-                                                    color="info"
-                                                    text="teste"
-                                                    density="comfortable"
-                                                    variant="tonal"
-                                                    rounded
-                                                ></v-btn>
-                                                <v-btn
-                                                    icon="mdi-delete"
-                                                    color="red"
-                                                    text="teste"
-                                                    density="comfortable"
-                                                    variant="tonal"
-                                                    @click.prevent="
-                                                        ((idDelete = item.id),
-                                                        (dialogConfirmation = true))
-                                                    "
-                                                    rounded
-                                                ></v-btn>
-                                            </v-col>
-                                            <v-col
-                                                cols="6"
-                                                class="d-flex ga-3 justify-end"
-                                            >
-                                                <v-btn
-                                                    icon="mdi-arrow-left"
-                                                    color="warning"
-                                                    text="teste"
-                                                    variant="tonal"
-                                                    density="comfortable"
-                                                ></v-btn>
-                                                <v-btn
-                                                    icon="mdi-arrow-right"
-                                                    color="warning"
-                                                    text="teste"
-                                                    variant="tonal"
-                                                    density="comfortable"
-                                                ></v-btn>
-                                            </v-col>
-                                            <v-sheet
-                                                class="d-flex flex-wrap ga-2 bg-transparent pt-3"
-                                            >
-                                                <v-chip
-                                                    v-if="
-                                                        item.plataformas
-                                                            ?.length > 0
-                                                    "
-                                                    v-for="plataforma in item.plataformas"
-                                                    size="x-small"
-                                                    color="green"
-                                                    variant="flat"
-                                                    :key="plataforma.id"
-                                                >
-                                                    {{ plataforma.nome }}
-                                                </v-chip>
-                                                <v-chip
-                                                    v-else
-                                                    size="x-small"
-                                                    color="green"
-                                                    style="width: 10rem"
-                                                >
-                                                </v-chip>
-                                            </v-sheet>
                                         </v-row>
                                     </template>
                                 </v-card>
@@ -250,7 +249,7 @@
             </v-col>
         </v-row>
         <FiltroBase
-            v-model="dialogFilter" 
+            v-model="dialogFilter"
             @onFilter="filtro"
         />
         <NovaBase
