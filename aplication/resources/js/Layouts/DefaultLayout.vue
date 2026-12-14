@@ -4,8 +4,9 @@
 
         <v-navigation-drawer
             v-model="drawer"
-            permanent
-            :rail="rail"
+            :permanent="!isMobile"
+            :temporary="isMobile"
+            :rail="!isMobile && rail"
             width="190"
             color="green-darken-4"
         >
@@ -14,21 +15,20 @@
                     <template v-slot:title>
                         <v-icon
                             icon="mdi-alpha-k"
-                            :style="
-                                rail
-                                    ? 'font-size: 2vw;'
-                                    : 'transition: 250ms;font-size: 5vw;'
-                            "
+                            :style="rail ? 'font-size: 2vw;' : 'transition: 250ms;font-size: 5vw;'"
                         ></v-icon>
                     </template>
                 </v-list-item>
+
                 <v-divider></v-divider>
+
                 <v-list-item
                     id="menu-activator"
                     link
                     title="Cadastro"
                     prepend-icon="mdi mdi-folder-plus"
                 ></v-list-item>
+
                 <v-menu
                     open-on-hover
                     location="end"
@@ -46,6 +46,7 @@
                         ></v-list-item>
                     </v-list>
                 </v-menu>
+
                 <v-list-item
                     title="Usuários"
                     link
@@ -53,6 +54,7 @@
                     prepend-icon="mdi mdi-account-group"
                 ></v-list-item>
             </v-list>
+
             <v-list nav density="compact">
                 <v-divider></v-divider>
                 <v-menu
@@ -105,21 +107,24 @@
                     </v-card>
                 </v-menu>
             </v-list>
+
         </v-navigation-drawer>
-        
+
         <v-app-bar color="green-lighten-5" style="height: 10vh;">
             <template v-slot:prepend>
                 <v-app-bar-nav-icon color="green-darken-1"
-                    @click="rail = !rail"
+                    @click="toggleNavigation"
                 ></v-app-bar-nav-icon>
             </template>
+
             <template v-slot:title>
                 <v-sheet
                     class="d-flex align-center justify-space-between"
                     color="transparent"
                 >
-                    <v-breadcrumbs 
-                        :items="location" 
+                    <v-breadcrumbs
+                        :items="location"
+                        density="small"
                         color="green-darken-1"
                         active-color="green-darken-4"
                     >
@@ -130,10 +135,12 @@
                                 size="x-small"
                             ></v-icon>
                         </template>
+
                         <template v-slot:title="{ item }">
                             <p class="text-subtitle-1">{{ item.title }}</p>
                         </template>
                     </v-breadcrumbs>
+
                     <v-sheet
                         class="d-flex align-center ga-3"
                         color="transparent"
@@ -192,6 +199,7 @@ import { useFeedback } from "@/Composables/useFeedback";
 import { Link, usePage, Head } from "@inertiajs/vue3";
 import axios from "axios";
 import { ref } from "vue";
+import { useDisplay } from 'vuetify'
 
 const props = defineProps({
     modelValue: Number,
@@ -201,13 +209,24 @@ const props = defineProps({
 
 const { feedback, trigger } = useFeedback()
 
+const { smAndDown } = useDisplay()
+const isMobile = smAndDown;
+
 const onLoad = ref(false);
 const user = usePage().props.auth.user;
 const emit = defineEmits(["update:modelValue"]);
-
-const drawer = ref(true);
+const drawer = ref(isMobile.value? false : true);
 const rail = ref(true);
 const menu = ref(false);
+
+const toggleNavigation = () => {
+    if (isMobile.value) {
+        drawer.value = !drawer.value
+        return
+    }
+
+    rail.value = !rail.value
+}
 
 let cadMenuOptions = [
     ["Projeto", "mdi-clipboard", route("projeto.index")],

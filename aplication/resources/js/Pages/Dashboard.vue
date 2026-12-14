@@ -36,7 +36,8 @@
 
                 <template v-else>
                     <v-col
-                        cols="6"
+                        cols="12"
+                        md="6"
                         v-if="dados.data.length > 0 && viewOption"
                         v-for="item in dados.data"
                         :key="item.id"
