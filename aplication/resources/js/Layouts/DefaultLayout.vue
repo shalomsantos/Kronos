@@ -7,7 +7,7 @@
             :permanent="!isMobile"
             :temporary="isMobile"
             :rail="!isMobile && rail"
-            width="190"
+            width="250"
             color="green-darken-4"
         >
             <v-list nav density="compact">
@@ -29,11 +29,7 @@
                     prepend-icon="mdi mdi-folder-plus"
                 ></v-list-item>
 
-                <v-menu
-                    open-on-hover
-                    location="end"
-                    activator="#menu-activator"
-                >
+                <v-menu open-on-hover location="end" activator="#menu-activator">
                     <v-list desity="compact" density="compact">
                         <v-list-item
                             v-for="([title, icon, url], i) in cadMenuOptions"
@@ -55,14 +51,30 @@
                 ></v-list-item>
             </v-list>
 
+            <v-list nav lines="one" density="compact" v-model:opened="open">
+                <v-list-group value="Register">
+                    <template v-slot:activator="{ props }">
+                        <v-list-item
+                            v-bind="props"
+                            title="Cadastro"
+                            prepend-icon="mdi mdi-folder-plus"
+                        ></v-list-item>
+                    </template>
+
+                    <v-list-item
+                        v-for="([title, icon, url], i) in cadMenuOptions"
+                        :key="i"
+                        :prepend-icon="icon"
+                        :title="title"
+                        :value="title"
+                        :href="url"
+                    ></v-list-item>
+                </v-list-group>
+            </v-list>
+
             <v-list nav density="compact">
                 <v-divider></v-divider>
-                <v-menu
-                    v-model="menu"
-                    open-on-hover
-                    :close-on-content-click="false"
-                    location="end"
-                >
+                <v-menu v-model="menu" open-on-hover :close-on-content-click="false" location="end">
                     <template v-slot:activator="{ props }">
                         <v-list-item
                             title="Minha conta"
@@ -107,21 +119,18 @@
                     </v-card>
                 </v-menu>
             </v-list>
-
         </v-navigation-drawer>
 
-        <v-app-bar color="green-lighten-5" style="height: 10vh;">
+        <v-app-bar color="green-lighten-5" style="height: 10vh">
             <template v-slot:prepend>
-                <v-app-bar-nav-icon color="green-darken-1"
+                <v-app-bar-nav-icon
+                    color="green-darken-1"
                     @click="toggleNavigation"
                 ></v-app-bar-nav-icon>
             </template>
 
             <template v-slot:title>
-                <v-sheet
-                    class="d-flex align-center justify-space-between"
-                    color="transparent"
-                >
+                <v-sheet class="d-flex align-center justify-space-between" color="transparent">
                     <v-breadcrumbs
                         :items="location"
                         density="small"
@@ -141,10 +150,7 @@
                         </template>
                     </v-breadcrumbs>
 
-                    <v-sheet
-                        class="d-flex align-center ga-3"
-                        color="transparent"
-                    >
+                    <v-sheet class="d-flex align-center ga-3" color="transparent">
                         <v-btn-toggle
                             v-if="props.modelValue != null"
                             :disabled="onLoad"
@@ -158,19 +164,11 @@
                             density="compact"
                             mandatory
                         >
-                            <v-btn
-                                :value="0"
-                                variant="text"
-                                title="Exibição por tabelas"
-                            >
+                            <v-btn :value="0" variant="text" title="Exibição por tabelas">
                                 <v-icon icon="mdi-table"></v-icon>
                             </v-btn>
 
-                            <v-btn
-                                :value="1"
-                                variant="text"
-                                title="Exibição por cartões"
-                            >
+                            <v-btn :value="1" variant="text" title="Exibição por cartões">
                                 <v-icon icon="mdi-card-multiple"></v-icon>
                             </v-btn>
                         </v-btn-toggle>
@@ -179,7 +177,10 @@
             </template>
         </v-app-bar>
 
-        <v-main class="bg-green-lighten-5 overflow-x-auto pt-0" style="margin-top: 10vh; height: 90vh;">
+        <v-main
+            class="bg-green-lighten-5 overflow-x-auto pt-0"
+            style="margin-top: 10vh; height: 90vh"
+        >
             <v-sheet color="transparent">
                 <v-row class="ma-0 pa-0">
                     <v-col cols="12">
@@ -194,74 +195,78 @@
 </template>
 
 <script setup>
-import NormalFeedback from "@/Components/Feedback/NormalFeedback.vue";
-import { useFeedback } from "@/Composables/useFeedback";
-import { Link, usePage, Head } from "@inertiajs/vue3";
-import axios from "axios";
-import { ref } from "vue";
+import NormalFeedback from '@/Components/Feedback/NormalFeedback.vue'
+import { useFeedback } from '@/Composables/useFeedback'
+import { Link, usePage, Head } from '@inertiajs/vue3'
+import axios from 'axios'
+import { ref } from 'vue'
 import { useDisplay } from 'vuetify'
 
 const props = defineProps({
     modelValue: Number,
     title: String,
     location: {},
-});
+})
 
 const { feedback, trigger } = useFeedback()
-
 const { smAndDown } = useDisplay()
-const isMobile = smAndDown;
-
-const onLoad = ref(false);
-const user = usePage().props.auth.user;
-const emit = defineEmits(["update:modelValue"]);
-const drawer = ref(isMobile.value? false : true);
-const rail = ref(true);
-const menu = ref(false);
+const isMobile = smAndDown
+const onLoad = ref(false)
+const user = usePage().props.auth.user
+const emit = defineEmits(['update:modelValue'])
+const drawer = ref(isMobile.value ? false : true)
+const rail = ref(true)
+const menu = ref(false)
+const open = ref(['Register'])
 
 const toggleNavigation = () => {
     if (isMobile.value) {
         drawer.value = !drawer.value
         return
     }
-
     rail.value = !rail.value
 }
 
-let cadMenuOptions = [
-    ["Projeto", "mdi-clipboard", route("projeto.index")],
-    ["Plataforma", "mdi-layers", route("plataforma.index")],
-    ["Item", "mdi-invoice-list", route("item.index")],
-    ["Subitem", "mdi-sitemap", route("subitem.index")],
-    ["Fornecedor", "mdi-store", route("fornecedor.index")],
-    ["Colaborador", "mdi-apps", "/"],
-    ["Intermediário", "mdi-apps", "/"],
-    ["Setor", "mdi-apps", "/"],
-    ["Equipe", "mdi-apps", "/"],
-    ["Precificação", "mdi-apps", "/"],
-];
+const cadMenuOptions = [
+    ['Projeto', 'mdi-clipboard', route('projeto.index')],
+    ['Plataforma', 'mdi-layers', route('plataforma.index')],
+    ['Item', 'mdi-invoice-list', route('item.index')],
+    ['Subitem', 'mdi-sitemap', route('subitem.index')],
+    ['Fornecedor', 'mdi-store', route('fornecedor.index')],
+    ['Colaborador', 'mdi-apps', '/'],
+    ['Intermediário', 'mdi-apps', '/'],
+    ['Setor', 'mdi-apps', '/'],
+    ['Equipe', 'mdi-apps', '/'],
+    ['Precificação', 'mdi-apps', '/'],
+]
 
 async function onViewChange(value) {
-    onLoad.value = true;
+    onLoad.value = true
 
     let data = {
         user_id: user.id,
         listagem_menu: value,
-    };
+    }
 
     await axios
-        .post(route("preferencia.modify"), data)
+        .post(route('preferencia.modify'), data)
         .then((res) => {
             if (res.data.success) {
-                emit("update:modelValue", value);
+                emit('update:modelValue', value)
             } else {
                 trigger(res.data.message ?? res.data, 'error')
             }
-            onLoad.value = false;
+            onLoad.value = false
         })
         .catch((err) => {
             trigger(err, 'error')
-            onLoad.value = false;
-        });
+            onLoad.value = false
+        })
 }
 </script>
+
+<style scoped>
+.v-list-group__items .v-list-item{
+    padding-inline-start: 25px !important;
+}
+</style>
