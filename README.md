@@ -58,6 +58,16 @@ Gere a key do projeto Laravel
 php artisan key:generate
 ```
 
+Rode a migração
+```sh
+php artisan migrate
+```
+
+Rode as seeders de inicialização
+```sh
+php artisan db:seed --class=DatabaseSeeder
+```
+
 
 Acesse o projeto
 [http://localhost](http://localhost)
