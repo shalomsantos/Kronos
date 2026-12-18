@@ -15,23 +15,12 @@ cp .env.example .env
 
 Atualize essas variáveis de ambiente no arquivo .env
 ```dosini
-APP_NAME="myAplicationApp"
-APP_URL=http://localhost
-
 DB_CONNECTION=mysql
 DB_HOST=mysql
 DB_PORT=mysql
 DB_DATABASE=mysql
 DB_USERNAME=mysql
 DB_PASSWORD=mysql
-
-CACHE_DRIVER=redis
-QUEUE_CONNECTION=redis
-SESSION_DRIVER=redis
-
-REDIS_HOST=redis
-REDIS_PASSWORD=null
-REDIS_PORT=6379
 ```
 
 
