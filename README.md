@@ -3,7 +3,7 @@
 ## Passo a passo para rodar o projeto
 Clone o projeto e depois acesse a pasta
 ```sh
-cd Kronos/
+cd kronos/
 ```
 
 
