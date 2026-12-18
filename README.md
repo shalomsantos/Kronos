@@ -26,13 +26,13 @@ DB_PASSWORD=***
 
 Suba os containers do projeto
 ```sh
-docker-compose up -d
+docker compose up -d
 ```
 
 
 Acesse o container
 ```sh
-docker-compose exec my_aplication_php bash
+docker compose exec my_aplication_php bash
 ```
 
 
